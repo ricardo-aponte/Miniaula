@@ -2,7 +2,7 @@
 
 ## Descripción
 
-SPA de **MiniAula** en **React 19 + Vite 8 + JavaScript**, con **React Router**, **Context API**, **React Hook Form + Zod**, **Axios** y **Tailwind CSS v4**. Consume la API REST de `../api` (Express + PostgreSQL). El frontend vive hoy en `Miniaula/frontend/`; la entrega final pide que se llame `web/` (ver deuda técnica).
+SPA de **MiniAula** en **React 19 + Vite 8 + JavaScript**, con **React Router**, **Context API**, **React Hook Form + Zod**, **Axios** y **Tailwind CSS v4**. Consume la API REST de `../api` (Express + PostgreSQL) y vive en `Miniaula/frontend/`.
 
 Roles: **estudiante** (catálogo, inscripción, lecciones, cuestionarios, progreso) e **instructor** (cursos, lecciones, preguntas, panel).
 
@@ -115,7 +115,6 @@ La API debe estar levantada aparte (`../api` con `pnpm start`) y el health check
 - Faltan las pantallas de lección, cuestionario y las vistas del instructor (editor de curso/lecciones/preguntas y panel); `Dashboard.jsx` conserva enlaces a rutas `/instructor/*` todavía sin definir.
 - Las entradas `Conociendo la página`, `Centro de Investigación`, `Investigación Estudiantil`, `Apoyo Docente`, `Presencial` y `Semipresencial` de `src/config/navigation.js` son temporales y apuntan a `/` hasta que existan sus vistas.
 - Falta el `Dockerfile` multi-etapa con Nginx (RT-F09) y el `docker-compose.yml` raíz de tres servicios; hoy la API y la BD se levantan por separado.
-- El directorio se llama `frontend/`; la entrega pide `web/`.
 - No hay tests automatizados.
 - `App.jsx`/`App.css` y los assets de la plantilla Vite quedaron sin uso; no eliminar sin revisar con el equipo.
 - El `README.md` sigue siendo el de la plantilla; debe documentarse al finalizar la entrega.

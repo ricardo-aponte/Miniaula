@@ -187,6 +187,14 @@ export const cursoService = {
     const totalLecciones = lecciones.length;
     const inscritos = inscripciones.length;
 
+    const completaron =
+      totalLecciones === 0
+        ? 0
+        : inscripciones.filter((inscripcion) => {
+            const completadas = (inscripcion.progresos ?? []).filter((p) => p.completada).length;
+            return completadas >= totalLecciones || Boolean(inscripcion.completado);
+          }).length;
+
     const avances = inscripciones.map((inscripcion) => {
       const completadas = (inscripcion.progresos ?? []).filter((p) => p.completada).length;
       return totalLecciones === 0 ? 0 : (completadas / totalLecciones) * 100;
@@ -206,8 +214,9 @@ export const cursoService = {
         ? null
         : Math.round((notas.reduce((total, nota) => total + nota, 0) / notas.length) * 100) / 100;
 
-    // Para cada estudiante se identifica la primera lección que todavía no completó.
+    // Para cada estudiante se identifica la primera lección pendiente y cuántas alcanzó.
     const detenidosPorLeccion = new Map();
+    const llegaronPorLeccion = new Map();
 
     for (const inscripcion of inscripciones) {
       const completadas = new Set(
@@ -215,6 +224,16 @@ export const cursoService = {
           .filter((progreso) => progreso.completada)
           .map((progreso) => Number(progreso.leccionId))
       );
+
+      let anterioresCompletadas = true;
+      for (const leccion of lecciones) {
+        const leccionId = Number(leccion.id);
+        if (anterioresCompletadas) {
+          llegaronPorLeccion.set(leccionId, (llegaronPorLeccion.get(leccionId) ?? 0) + 1);
+        }
+        anterioresCompletadas = anterioresCompletadas && completadas.has(leccionId);
+      }
+
       const primeraPendiente = lecciones.find((leccion) => !completadas.has(Number(leccion.id)));
 
       if (primeraPendiente) {
@@ -244,6 +263,7 @@ export const cursoService = {
         estado: curso.estado,
       },
       inscritos,
+      completaron,
       progresoPromedio,
       notaPromedio,
       leccionDondeSeDetienen,
@@ -252,6 +272,7 @@ export const cursoService = {
         titulo: leccion.titulo,
         tipo: leccion.tipo,
         orden: leccion.orden,
+        estudiantesLlegaron: llegaronPorLeccion.get(Number(leccion.id)) ?? 0,
         estudiantesCompletaron: inscripciones.filter((inscripcion) =>
           (inscripcion.progresos ?? []).some(
             (progreso) => Number(progreso.leccionId) === Number(leccion.id) && progreso.completada

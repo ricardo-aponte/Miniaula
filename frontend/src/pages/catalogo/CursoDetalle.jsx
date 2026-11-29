@@ -6,16 +6,25 @@ import Navbar from '../../components/Navbar';
 import useAuth from '../../hooks/useAuth';
 import useFetch from '../../hooks/useFetch';
 import { obtenerCurso } from '../../services/CursoService';
-import { inscribirseEnCurso } from '../../services/InscripcionService';
+import { inscribirseEnCurso, listarMisCursos } from '../../services/InscripcionService';
 import { getApiError } from '../../utils/apiError';
 
 const CursoDetalle = () => {
   const { id } = useParams();
   const { user } = useAuth();
+  const isStudent = user?.rol === 'estudiante';
   const [enroll, setEnroll] = useState({ loading: false, error: '', done: false });
 
   const fetchCurso = useCallback(() => obtenerCurso(id), [id]);
   const { data: curso, loading, error } = useFetch(fetchCurso, [id]);
+
+  const fetchInscripciones = useCallback(
+    () => (isStudent ? listarMisCursos() : Promise.resolve([])),
+    [isStudent],
+  );
+  const { data: misCursos } = useFetch(fetchInscripciones, [isStudent, id]);
+  const alreadyEnrolled =
+    enroll.done || (misCursos ?? []).some((item) => Number(item.curso?.id) === Number(id));
 
   const handleEnroll = async () => {
     setEnroll({ loading: true, error: '', done: false });
@@ -52,35 +61,48 @@ const CursoDetalle = () => {
         {curso && (
           <>
             <header className="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+              <p className="text-xs font-semibold tracking-wide text-indigo-700 uppercase">
                 {curso.categoria} · {curso.nivel}
               </p>
               <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">{curso.titulo}</h1>
               <p className="mt-1 text-sm text-slate-600">
                 {curso.instructor?.nombre ?? 'Instructor'} · {curso.totalLecciones} lecciones
               </p>
-              <p className="mt-4 whitespace-pre-line text-sm text-slate-700">{curso.descripcion}</p>
+              <p className="mt-4 text-sm whitespace-pre-line text-slate-700">{curso.descripcion}</p>
 
-              {user?.rol === 'estudiante' && (
+              {isStudent && (
                 <div className="mt-6">
-                  <Alert type="success">
-                    {enroll.done && (
-                      <>
-                        ¡Inscripción confirmada!{' '}
-                        <Link to="/mis-cursos" className="font-semibold underline">
-                          Ir a mis cursos
-                        </Link>
-                      </>
-                    )}
-                  </Alert>
+                  {enroll.done && (
+                    <Alert type="success">
+                      ¡Inscripción confirmada! Ya puedes comenzar las lecciones.
+                    </Alert>
+                  )}
                   <Alert>{enroll.error}</Alert>
-                  <Button
-                    onClick={handleEnroll}
-                    disabled={enroll.loading || enroll.done}
-                    className="w-auto px-5"
-                  >
-                    {enroll.loading ? 'Inscribiendo…' : enroll.done ? 'Inscrito' : 'Inscribirme'}
-                  </Button>
+
+                  {alreadyEnrolled ? (
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Link
+                        to={`/cursos/${id}/aprender`}
+                        className="inline-flex rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                      >
+                        Ir al curso &rarr;
+                      </Link>
+                      <Link
+                        to="/mis-cursos"
+                        className="text-sm font-semibold text-indigo-700 hover:underline"
+                      >
+                        Ver mis cursos
+                      </Link>
+                    </div>
+                  ) : (
+                    <Button
+                      onClick={handleEnroll}
+                      disabled={enroll.loading}
+                      className="w-auto px-5"
+                    >
+                      {enroll.loading ? 'Inscribiendo…' : 'Inscribirme'}
+                    </Button>
+                  )}
                 </div>
               )}
             </header>

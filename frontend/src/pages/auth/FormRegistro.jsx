@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Alert from '../../components/Alert';
+import AuthLayout from '../../components/AuthLayout';
 import Button from '../../components/Button';
 import FormInput from '../../components/FormInput';
 import useAuth from '../../hooks/useAuth';
@@ -20,6 +21,19 @@ const registerSchema = z.object({
     message: 'Selecciona un rol válido.',
   }),
 });
+
+const ROLE_OPTIONS = [
+  {
+    value: 'estudiante',
+    label: 'Estudiante',
+    description: 'Explora cursos y sigue tu avance',
+  },
+  {
+    value: 'instructor',
+    label: 'Instructor',
+    description: 'Crea cursos, lecciones y cuestionarios',
+  },
+];
 
 const FormRegistro = () => {
   const { register: registerSession } = useAuth();
@@ -46,14 +60,23 @@ const FormRegistro = () => {
   };
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md items-center px-4 py-10">
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="w-full rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
-      >
-        <h1 className="mb-1 text-2xl font-bold text-slate-900">Crear cuenta</h1>
-        <p className="mb-6 text-sm text-slate-500">Regístrate como estudiante o instructor.</p>
-
+    <AuthLayout
+      badge="Nueva cuenta"
+      title="Crear cuenta"
+      subtitle="Regístrate como estudiante o instructor en segundos."
+      footer={
+        <p>
+          ¿Ya tienes cuenta?{' '}
+          <Link
+            to="/login"
+            className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+          >
+            Inicia sesión
+          </Link>
+        </p>
+      }
+    >
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <Alert>{apiError}</Alert>
         <FormInput
           label="Nombre"
@@ -82,32 +105,35 @@ const FormRegistro = () => {
           error={errors.password?.message}
           {...register('password')}
         />
-        <div className="mb-4">
-          <label htmlFor="txtRol" className="mb-1 block text-sm font-medium text-slate-700">
-            Rol
-          </label>
-          <select
-            id="txtRol"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-            {...register('rol')}
-          >
-            <option value="estudiante">Estudiante</option>
-            <option value="instructor">Instructor</option>
-          </select>
-          {errors.rol && <p className="mt-1 text-xs text-red-600">{errors.rol.message}</p>}
-        </div>
 
-        <Button type="submit" disabled={isSubmitting}>
+        <fieldset className="mb-4">
+          <legend className="mb-1.5 block text-sm font-medium text-slate-800">Rol</legend>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {ROLE_OPTIONS.map((option) => (
+              <label key={option.value} className="cursor-pointer">
+                <input
+                  type="radio"
+                  value={option.value}
+                  className="peer sr-only"
+                  {...register('rol')}
+                />
+                <div className="h-full rounded-xl border border-slate-300 bg-white p-3 transition peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 hover:border-slate-400">
+                  <div className="text-sm font-semibold text-slate-900">{option.label}</div>
+                  <div className="mt-0.5 text-xs text-slate-600">{option.description}</div>
+                </div>
+              </label>
+            ))}
+          </div>
+          {errors.rol && (
+            <p className="mt-1.5 text-xs font-medium text-red-600">{errors.rol.message}</p>
+          )}
+        </fieldset>
+
+        <Button type="submit" className="mt-2" disabled={isSubmitting}>
           {isSubmitting ? 'Registrando…' : 'Registrarse'}
         </Button>
-        <p className="mt-4 text-center text-sm text-slate-500">
-          ¿Ya tienes cuenta?{' '}
-          <Link to="/login" className="text-indigo-700 hover:underline">
-            Inicia sesión
-          </Link>
-        </p>
       </form>
-    </main>
+    </AuthLayout>
   );
 };
 

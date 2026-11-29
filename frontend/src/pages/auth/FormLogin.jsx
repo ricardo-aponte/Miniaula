@@ -4,10 +4,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Alert from '../../components/Alert';
+import AuthLayout from '../../components/AuthLayout';
 import Button from '../../components/Button';
 import FormInput from '../../components/FormInput';
-import SiteNavbar from '../../components/SiteNavbar';
-import { AUTH_MENU_ITEMS } from '../../config/navigation';
 import useAuth from '../../hooks/useAuth';
 import { getApiError } from '../../utils/apiError';
 
@@ -42,48 +41,48 @@ const FormLogin = () => {
   };
 
   return (
-    <>
-      <SiteNavbar items={AUTH_MENU_ITEMS} />
-      <main className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-md items-center px-4 py-10">
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="w-full rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
-        >
-          <h1 className="mb-1 text-2xl font-bold text-slate-900">Iniciar sesión</h1>
-          <p className="mb-6 text-sm text-slate-500">Ingresa con tu cuenta de MiniAula.</p>
+    <AuthLayout
+      badge="Plataforma Virtual"
+      title="Iniciar sesión"
+      subtitle="Ingresa con tu cuenta de MiniAula para continuar aprendiendo."
+      footer={
+        <p>
+          ¿No tienes cuenta?{' '}
+          <Link
+            to="/register"
+            className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+          >
+            Regístrate
+          </Link>
+        </p>
+      }
+    >
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <Alert>{apiError}</Alert>
+        <FormInput
+          label="Email"
+          id="txtEmail"
+          type="email"
+          autoComplete="email"
+          placeholder="tu@email.com"
+          error={errors.email?.message}
+          {...register('email')}
+        />
+        <FormInput
+          label="Contraseña"
+          id="txtPassword"
+          type="password"
+          autoComplete="current-password"
+          placeholder="Ingresa tu contraseña"
+          error={errors.password?.message}
+          {...register('password')}
+        />
 
-          <Alert>{apiError}</Alert>
-          <FormInput
-            label="Email"
-            id="txtEmail"
-            type="email"
-            autoComplete="email"
-            placeholder="tu@email.com"
-            error={errors.email?.message}
-            {...register('email')}
-          />
-          <FormInput
-            label="Contraseña"
-            id="txtPassword"
-            type="password"
-            autoComplete="current-password"
-            placeholder="Contraseña"
-            error={errors.password?.message}
-            {...register('password')}
-          />
-
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Ingresando…' : 'Iniciar sesión'}
-          </Button>
-          <p className="mt-4 text-center text-sm text-slate-500">
-            ¿No tienes cuenta?{' '}
-            <Link to="/register" className="text-indigo-700 hover:underline">
-              Regístrate
-            </Link>
-          </p>
-        </form>
-      </main>
-    </>
+        <Button type="submit" className="mt-2" disabled={isSubmitting}>
+          {isSubmitting ? 'Ingresando…' : 'Iniciar sesión'}
+        </Button>
+      </form>
+    </AuthLayout>
   );
 };
 

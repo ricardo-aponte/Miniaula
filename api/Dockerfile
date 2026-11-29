@@ -1,15 +1,17 @@
-FROM node:20-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
-# Instalamos dependencias primero para aprovechar la caché de Docker
-COPY package*.json ./
-RUN npm ci
+RUN npm install -g pnpm@11.21.0
 
-# Copiamos el resto del código de la API
+# Instalamos dependencias primero para aprovechar la caché de capas de Docker
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+# Copiamos el resto del código fuente de la API
 COPY . .
 
 EXPOSE 3000
 
-# Corre las migraciones automáticamente al arrancar el contenedor y luego inicia la API
-CMD ["sh", "-c", "npm run db:migrate && npm start"]
+# Ejecuta las migraciones idempotentes y arranca el servidor Express
+CMD ["sh", "-c", "pnpm db:migrate && node src/server.js"]
