@@ -7,7 +7,7 @@ const AuthLayout = ({ title, subtitle, badge, footer, children }) => (
     <main className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-md items-center justify-center px-4 py-8 sm:py-12">
       <div className="w-full rounded-2xl border border-slate-700/40 bg-white p-6 shadow-2xl shadow-black/50 sm:p-8">
         <div className="mb-6">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border #[325827] px-3 py-1 text-xs font-semibold text-[#325827]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#325827]/30 bg-[#325827]/10 px-3 py-1 text-xs font-semibold text-[#325827]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#325827]" aria-hidden="true" />
             {badge}
           </div>

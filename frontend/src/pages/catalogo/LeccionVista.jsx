@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router';
 import Alert from '../../components/Alert';
+import BackButton from '../../components/BackButton';
 import LessonContent from '../../components/LessonContent';
 import LessonQuiz from '../../components/LessonQuiz';
 import LessonSidebar from '../../components/LessonSidebar';
@@ -41,15 +42,21 @@ const LeccionVista = () => {
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-          <Link to="/mis-cursos" className="text-sm font-semibold text-[#325827] hover:underline">
-            &larr; Volver a mis cursos
-          </Link>
-          <Link
-            to={`/cursos/${cursoId}`}
-            className="text-sm font-medium text-slate-600 hover:text-[#325827]"
-          >
-            Ver detalle del curso
-          </Link>
+          <BackButton fallback="/mis-cursos" />
+          <div className="flex items-center gap-4">
+            <Link
+              to="/mis-cursos"
+              className="text-sm font-medium text-slate-600 hover:text-[#325827]"
+            >
+              Mis cursos
+            </Link>
+            <Link
+              to={`/cursos/${cursoId}`}
+              className="text-sm font-medium text-slate-600 hover:text-[#325827]"
+            >
+              Ver detalle
+            </Link>
+          </div>
         </div>
 
         {loadingCurso && <p className="text-sm text-slate-500">Cargando progreso del curso…</p>}

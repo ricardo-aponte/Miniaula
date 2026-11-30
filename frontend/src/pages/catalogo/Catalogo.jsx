@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
-import { useSearchParams } from 'react-router';
+import { useLocation, useSearchParams } from 'react-router';
 import Alert from '../../components/Alert';
+import BackButton from '../../components/BackButton';
 import CourseCard from '../../components/CourseCard';
 import MisCursosRow from '../../components/MisCursosRow';
 import Navbar from '../../components/Navbar';
@@ -21,6 +22,7 @@ const chipStyles = (active) =>
   }`;
 
 const Catalogo = () => {
+  const { pathname } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
   const isStudent = user?.rol === 'estudiante';
@@ -65,6 +67,8 @@ const Catalogo = () => {
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-4 py-8">
+        {pathname !== '/' && <BackButton fallback="/" className="mb-4" />}
+
         {/* Para estudiantes: saludo, luego sus cursos (fila horizontal) y la oferta. */}
         {isStudent && <UserGreeting user={user} />}
 
@@ -77,7 +81,11 @@ const Catalogo = () => {
           </p>
         </header>
 
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Categorías">
+        <div
+          className="mt-6 flex gap-2 overflow-x-auto pb-1"
+          role="tablist"
+          aria-label="Categorías"
+        >
           {opciones.map((opcion) => (
             <button
               key={opcion || 'todas'}

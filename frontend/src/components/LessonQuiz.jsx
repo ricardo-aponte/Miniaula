@@ -119,7 +119,7 @@ const LessonQuiz = ({
                         key={`${pregunta.id}-${opcionIndex}`}
                         className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 text-sm transition ${
                           checked
-                            ? 'border-[#325827] bg-[#325827]/50 text-[#325827]'
+                            ? 'border-[#325827] bg-[#325827]/10 text-slate-900'
                             : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'
                         }`}
                       >

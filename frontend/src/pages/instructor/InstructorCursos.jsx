@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import Alert from '../../components/Alert';
+import BackButton from '../../components/BackButton';
 import CursoEstadoBadge from '../../components/CursoEstadoBadge';
 import Navbar from '../../components/Navbar';
 import Pagination from '../../components/Pagination';
@@ -83,6 +84,8 @@ const InstructorCursos = () => {
       <Navbar />
 
       <main className="mx-auto max-w-5xl px-4 py-8">
+        <BackButton fallback="/" className="mb-4" />
+
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Mis cursos</h1>
@@ -156,7 +159,7 @@ const InstructorCursos = () => {
                     <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                       <Link
                         to={`/instructor/cursos/${curso.id}/panel`}
-                        className="rounded-lg border #[325827] px-3.5 py-2 text-xs font-semibold text-[#325827] hover:bg-[#325827] hover:text-white"
+                        className="rounded-lg border border-[#325827] px-3.5 py-2 text-xs font-semibold text-[#325827] hover:bg-[#325827] hover:text-white"
                       >
                         Panel
                       </Link>

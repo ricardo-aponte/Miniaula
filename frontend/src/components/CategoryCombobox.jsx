@@ -105,7 +105,7 @@ const CategoryCombobox = ({
                   onClick={() => handleChoose(option)}
                   className={`flex w-full cursor-pointer items-center justify-between px-3.5 py-2 text-left text-sm transition ${
                     active
-                      ? 'bg-[#325827] font-semibold text-[#325827]'
+                      ? 'bg-[#325827]/10 font-semibold text-[#325827]'
                       : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >

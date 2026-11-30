@@ -12,7 +12,7 @@ function getLessonStatus(item, activeLessonId) {
   if (Number(item.id) === Number(activeLessonId)) {
     return {
       label: 'Actual',
-      badge: 'bg-[#325827] text-[#325827]',
+      badge: 'bg-[#325827]/15 text-[#325827]',
     };
   }
 
@@ -104,7 +104,7 @@ const LessonSidebar = ({
                 onClick={() => setMobileOpen(false)}
                 aria-current={isActive ? 'step' : undefined}
                 className={`flex items-center justify-between gap-2 px-4 py-3 transition ${
-                  isActive ? 'border-l-4 #[325827]/70' : 'hover:bg-slate-50'
+                  isActive ? 'border-l-4 border-[#325827] bg-[#325827]/10' : 'hover:bg-slate-50'
                 }`}
               >
                 <div className="min-w-0">

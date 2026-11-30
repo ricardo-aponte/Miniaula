@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router';
 import Alert from '../../components/Alert';
+import BackButton from '../../components/BackButton';
 import CursoEstadoBadge from '../../components/CursoEstadoBadge';
 import Navbar from '../../components/Navbar';
 import useFetch from '../../hooks/useFetch';
@@ -30,12 +31,7 @@ const CursoPanel = () => {
 
       <main className="mx-auto max-w-5xl px-4 py-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Link
-            to="/instructor/cursos"
-            className="text-sm font-semibold text-[#325827] hover:underline"
-          >
-            &larr; Volver a mis cursos
-          </Link>
+          <BackButton fallback="/instructor/cursos" />
           <Link
             to={`/instructor/cursos/${id}/editar`}
             className="text-sm font-semibold text-slate-600 hover:text-[#325827]"

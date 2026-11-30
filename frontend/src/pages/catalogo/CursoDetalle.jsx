@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import Alert from '../../components/Alert';
+import BackButton from '../../components/BackButton';
 import Button from '../../components/Button';
 import Navbar from '../../components/Navbar';
 import useAuth from '../../hooks/useAuth';
@@ -46,9 +47,7 @@ const CursoDetalle = () => {
       <Navbar />
 
       <main className="mx-auto max-w-4xl px-4 py-8">
-        <Link to="/cursos" className="text-sm font-semibold text-[#325827] hover:underline">
-          &larr; Volver al catálogo
-        </Link>
+        <BackButton fallback="/cursos" />
 
         {loading && <p className="mt-6 text-sm text-slate-500">Cargando curso…</p>}
 

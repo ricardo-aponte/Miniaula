@@ -4,6 +4,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Alert from '../../components/Alert';
+import BackButton from '../../components/BackButton';
 import Button from '../../components/Button';
 import CategoryCombobox from '../../components/CategoryCombobox';
 import CursoEstadoBadge from '../../components/CursoEstadoBadge';
@@ -154,12 +155,7 @@ const CursoEditor = () => {
       <Navbar />
 
       <main className={`mx-auto px-4 py-8 ${isEditing ? 'max-w-6xl' : 'max-w-3xl'}`}>
-        <Link
-          to="/instructor/cursos"
-          className="text-sm font-semibold text-[#325827] hover:underline"
-        >
-          &larr; Volver a mis cursos
-        </Link>
+        <BackButton fallback="/instructor/cursos" />
 
         {isEditing && loading && <p className="mt-6 text-sm text-slate-500">Cargando curso…</p>}
 
@@ -183,7 +179,7 @@ const CursoEditor = () => {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <Link
                     to={`/instructor/cursos/${id}/panel`}
-                    className="rounded-xl border #[325827] px-4 py-2 text-sm font-semibold text-[#325827] hover:bg-[#325827]hover:text-white"
+                    className="rounded-xl border border-[#325827] px-4 py-2 text-sm font-semibold text-[#325827] hover:bg-[#325827] hover:text-white"
                   >
                     Ver panel
                   </Link>

@@ -4,6 +4,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Alert from '../../components/Alert';
+import BackButton from '../../components/BackButton';
 import Button from '../../components/Button';
 import FormInput from '../../components/FormInput';
 import Navbar from '../../components/Navbar';
@@ -184,12 +185,15 @@ const LeccionEditor = () => {
       <Navbar />
 
       <main className="mx-auto max-w-4xl px-4 py-8">
-        <Link
-          to={`/instructor/cursos/${cursoId}/editar`}
-          className="text-sm font-semibold text-[#325827] hover:underline"
-        >
-          &larr; Volver al editor del curso
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <BackButton fallback={`/instructor/cursos/${cursoId}/editar`} />
+          <Link
+            to={`/instructor/cursos/${cursoId}/editar`}
+            className="text-sm font-medium text-slate-600 hover:text-[#325827]"
+          >
+            Ir al editor del curso
+          </Link>
+        </div>
 
         {loading && <p className="mt-6 text-sm text-slate-500">Cargando información…</p>}
 
@@ -272,7 +276,7 @@ const LeccionEditor = () => {
                         className="peer sr-only"
                         {...register('tipo')}
                       />
-                      <div className="rounded-xl border border-slate-300 bg-white p-3.5 transition peer-checked:border-[#325827] peer-checked:bg-[#325827] peer-checked:ring-2 peer-checked:ring-[#325827]/20 hover:border-slate-400">
+                      <div className="rounded-xl border border-slate-300 bg-white p-3.5 transition peer-checked:border-[#325827] peer-checked:bg-[#325827]/10 peer-checked:ring-2 peer-checked:ring-[#325827]/20 hover:border-slate-400">
                         <div className="text-sm font-semibold text-slate-900">Contenido</div>
                         <div className="mt-0.5 text-xs text-slate-600">
                           Texto explicativo y/o enlace a un video.
@@ -286,7 +290,7 @@ const LeccionEditor = () => {
                         className="peer sr-only"
                         {...register('tipo')}
                       />
-                      <div className="rounded-xl border border-slate-300 bg-white p-3.5 transition peer-checked:border-[#325827] peer-checked:bg-[#325827] peer-checked:ring-2 peer-checked:ring-[#325827]/20 hover:border-slate-400">
+                      <div className="rounded-xl border border-slate-300 bg-white p-3.5 transition peer-checked:border-[#325827] peer-checked:bg-[#325827]/10 peer-checked:ring-2 peer-checked:ring-[#325827]/20 hover:border-slate-400">
                         <div className="text-sm font-semibold text-slate-900">Cuestionario</div>
                         <div className="mt-0.5 text-xs text-slate-600">
                           Preguntas de opción múltiple con nota mínima.

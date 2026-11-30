@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import Alert from '../../components/Alert';
+import BackButton from '../../components/BackButton';
 import CategoryFilter from '../../components/CategoryFilter';
 import CourseSearch from '../../components/CourseSearch';
 import Navbar from '../../components/Navbar';
@@ -39,6 +40,8 @@ const MisCursos = () => {
       <Navbar />
 
       <main className="mx-auto max-w-4xl px-4 py-8">
+        <BackButton fallback="/cursos" className="mb-4" />
+
         <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Mis cursos</h1>
         <p className="mt-1 text-sm text-slate-600">
           {!loading && !error

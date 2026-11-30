@@ -84,7 +84,7 @@ const QuestionForm = ({ initialData = null, onSubmit, onCancel, submitting }) =>
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border #[325827] bg-[#325827]/40 p-4 sm:p-5"
+      className="rounded-xl border border-[#325827]/30 bg-[#325827]/5 p-4 sm:p-5"
     >
       <h3 className="text-sm font-bold text-slate-900">
         {initialData ? 'Editar pregunta' : 'Nueva pregunta'}

@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Alert from '../../components/Alert';
+import BackButton from '../../components/BackButton';
 import Button from '../../components/Button';
 import FormInput from '../../components/FormInput';
 import Navbar from '../../components/Navbar';
@@ -60,6 +61,7 @@ const Perfil = () => {
       <div className="min-h-screen bg-slate-50">
         <Navbar />
         <main className="mx-auto max-w-xl px-4 py-10">
+          <BackButton fallback="/" className="mb-4" />
           <h1 className="mb-6 text-2xl font-bold text-slate-900">Mi perfil</h1>
 
           {loading && <p className="text-sm text-slate-500">Cargando perfil…</p>}

@@ -29,7 +29,7 @@ const CourseCard = ({ curso, inscripcion }) => {
         </p>
 
         {inscrito && (
-          <span className="w-fit rounded-full border #[325827] px-3 py-1 text-xs font-semibold text-[#325827]">
+          <span className="w-fit rounded-full border border-[#325827]/30 bg-[#325827]/10 px-3 py-1 text-xs font-semibold text-[#325827]">
             Inscrito{avance > 0 ? ` · ${avance}% de avance` : ''}
           </span>
         )}
