@@ -16,8 +16,8 @@ import { getApiError } from '../../utils/apiError';
 const chipStyles = (active) =>
   `shrink-0 cursor-pointer rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
     active
-      ? 'border-indigo-600 bg-indigo-600 text-white'
-      : 'border-slate-300 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-700'
+      ? 'border-[#325827] bg-[#325827] text-white'
+      : 'border-slate-300 bg-white text-slate-700 hover:border-[#325827] hover:text-[#325827]'
   }`;
 
 const Catalogo = () => {

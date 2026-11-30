@@ -30,14 +30,14 @@ const Dashboard = () => {
             <Link
               key={link.to}
               to={link.to}
-              className="rounded-xl border border-slate-200 bg-white p-5 font-semibold text-indigo-700 shadow-sm hover:border-indigo-300"
+              className="rounded-xl border border-slate-200 bg-white p-5 font-semibold text-[#325827] shadow-sm hover:border-[#325827]"
             >
               {link.label}
             </Link>
           ))}
           <Link
             to="/perfil"
-            className="rounded-xl border border-slate-200 bg-white p-5 font-semibold text-indigo-700 shadow-sm hover:border-indigo-300"
+            className="rounded-xl border border-slate-200 bg-white p-5 font-semibold text-[#325827] shadow-sm hover:border-[#325827]"
           >
             Ver mi perfil
           </Link>

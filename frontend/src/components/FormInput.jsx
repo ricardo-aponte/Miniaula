@@ -20,7 +20,7 @@ const FormInput = ({ label, id, error, type = 'text', className = '', ...inputPr
           } ${
             error
               ? 'border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/15'
-              : 'border-slate-300 hover:border-slate-400 focus:border-indigo-500 focus:ring-indigo-500/15'
+              : 'border-slate-300 hover:border-slate-400 focus:border-[#325827] focus:ring-[#325827]/15'
           } ${className}`}
           {...inputProps}
         />
@@ -29,7 +29,7 @@ const FormInput = ({ label, id, error, type = 'text', className = '', ...inputPr
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-            className="absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-slate-500 transition hover:text-slate-800 focus-visible:text-indigo-600 focus-visible:outline-none"
+            className="absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-slate-500 transition hover:text-slate-800 focus-visible:text-[#325827] focus-visible:outline-none"
           >
             {showPassword ? (
               <svg

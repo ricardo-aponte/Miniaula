@@ -3,10 +3,10 @@ import SiteNavbar from '../../components/SiteNavbar';
 import { HOME_MENU_ITEMS } from '../../config/navigation';
 
 const HomePage = () => (
-  <div className="min-h-screen bg-slate-50">
+  <div className="min-h-screen bg-slate-100">
     <SiteNavbar items={HOME_MENU_ITEMS} />
     <main className="mx-auto max-w-4xl px-4 py-16">
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">MiniAula</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-[#325877]">MiniAula</p>
       <h1 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
         Aprende a tu ritmo, en cualquier momento
       </h1>
@@ -15,7 +15,7 @@ const HomePage = () => (
       </p>
       <Link
         to="/login"
-        className="mt-8 inline-flex rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+        className="mt-8 inline-flex rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-[#325877]"
       >
         Entrar a la Plataforma Virtual
       </Link>

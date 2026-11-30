@@ -2,10 +2,10 @@ import { getInitials } from '../utils/initials';
 
 // Saludo con avatar circular de iniciales, nombre y rol del usuario con sesión.
 const UserGreeting = ({ user }) => (
-  <section className="flex items-center gap-4 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
+  <section className="flex items-center gap-4 rounded-2xl border #[325827] bg-white p-5 shadow-sm">
     <div
       aria-hidden="true"
-      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-lg font-bold text-white"
+      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#325827] text-lg font-bold text-white"
     >
       {getInitials(user?.nombre)}
     </div>

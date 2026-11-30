@@ -92,7 +92,7 @@ const InstructorCursos = () => {
           </div>
           <Link
             to="/instructor/cursos/nuevo"
-            className="inline-flex rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+            className="inline-flex rounded-xl bg-[#325827] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#325827]"
           >
             + Nuevo curso
           </Link>
@@ -116,7 +116,7 @@ const InstructorCursos = () => {
             <p className="text-sm text-slate-600">Todavía no has creado ningún curso.</p>
             <Link
               to="/instructor/cursos/nuevo"
-              className="mt-4 inline-flex rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="mt-4 inline-flex rounded-xl bg-[#325827] px-4 py-2 text-sm font-semibold text-white hover:bg-[#325827]"
             >
               Crear mi primer curso
             </Link>
@@ -156,14 +156,14 @@ const InstructorCursos = () => {
                     <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                       <Link
                         to={`/instructor/cursos/${curso.id}/panel`}
-                        className="rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                        className="rounded-lg border #[325827] px-3.5 py-2 text-xs font-semibold text-[#325827] hover:bg-[#325827] hover:text-white"
                       >
                         Panel
                       </Link>
 
                       <Link
                         to={`/instructor/cursos/${curso.id}/editar`}
-                        className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
+                        className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-[#325827] hover:text-[#325827]"
                       >
                         Editar
                       </Link>

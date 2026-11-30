@@ -1,7 +1,8 @@
 const VARIANTS = {
   primary:
-    'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20 hover:bg-indigo-700 focus-visible:outline-indigo-600',
-  secondary: 'bg-slate-200 text-slate-800 hover:bg-slate-300 focus-visible:outline-slate-500',
+    'bg-[#325827] text-white shadow-sm shadow-[#325827]/20 hover:bg-[#325827] focus-visible:outline-[#325827]',
+  secondary:
+    'bg-[#325827] text-white hover:bg-[#2d4e23] focus-visible:outline-[#325827]',
 };
 
 const Button = ({ variant = 'primary', className = '', type = 'button', children, ...props }) => (

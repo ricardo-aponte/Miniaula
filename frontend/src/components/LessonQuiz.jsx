@@ -77,7 +77,7 @@ const LessonQuiz = ({
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
       <div className="border-b border-slate-100 pb-4">
-        <p className="text-xs font-semibold tracking-wide text-indigo-600 uppercase">
+        <p className="text-xs font-semibold tracking-wide text-[#325827] uppercase">
           Lección {leccion.orden} · Cuestionario
         </p>
         <h1 className="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">{leccion.titulo}</h1>
@@ -119,7 +119,7 @@ const LessonQuiz = ({
                         key={`${pregunta.id}-${opcionIndex}`}
                         className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 text-sm transition ${
                           checked
-                            ? 'border-indigo-600 bg-indigo-50 text-indigo-950'
+                            ? 'border-[#325827] bg-[#325827]/50 text-[#325827]'
                             : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'
                         }`}
                       >
@@ -130,7 +130,7 @@ const LessonQuiz = ({
                           checked={checked}
                           disabled={submitting || attemptsExhausted}
                           onChange={() => handleSelectOption(pregunta.id, opcionIndex)}
-                          className="h-4 w-4 accent-indigo-600"
+                          className="h-4 w-4 accent-[#325827]"
                         />
                         <span>{opcion}</span>
                       </label>
@@ -279,7 +279,7 @@ const LessonQuiz = ({
             {nextUnlocked && nextLesson && (
               <Link
                 to={`/cursos/${cursoId}/lecciones/${nextLesson.id}`}
-                className="mt-6 flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="mt-6 flex w-full items-center justify-center rounded-xl bg-[#325827] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#325827]"
               >
                 Siguiente lección &rarr;
               </Link>

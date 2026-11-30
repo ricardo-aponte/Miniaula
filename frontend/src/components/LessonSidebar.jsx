@@ -12,7 +12,7 @@ function getLessonStatus(item, activeLessonId) {
   if (Number(item.id) === Number(activeLessonId)) {
     return {
       label: 'Actual',
-      badge: 'bg-indigo-100 text-indigo-700',
+      badge: 'bg-[#325827] text-[#325827]',
     };
   }
 
@@ -49,7 +49,7 @@ const LessonSidebar = ({
           </p>
           <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
             <div
-              className="h-full rounded-full bg-indigo-600 transition-all"
+              className="h-full rounded-full bg-[#325827] transition-all"
               style={{ width: `${porcentajeAvance}%` }}
             />
           </div>
@@ -104,13 +104,13 @@ const LessonSidebar = ({
                 onClick={() => setMobileOpen(false)}
                 aria-current={isActive ? 'step' : undefined}
                 className={`flex items-center justify-between gap-2 px-4 py-3 transition ${
-                  isActive ? 'border-l-4 border-indigo-600 bg-indigo-50/70' : 'hover:bg-slate-50'
+                  isActive ? 'border-l-4 #[325827]/70' : 'hover:bg-slate-50'
                 }`}
               >
                 <div className="min-w-0">
                   <p
                     className={`truncate text-sm font-medium ${
-                      isActive ? 'font-semibold text-indigo-900' : 'text-slate-800'
+                      isActive ? 'font-semibold text-[#325827]' : 'text-slate-800'
                     }`}
                   >
                     {item.orden}. {item.titulo}

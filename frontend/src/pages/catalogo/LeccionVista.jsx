@@ -41,12 +41,12 @@ const LeccionVista = () => {
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-          <Link to="/mis-cursos" className="text-sm font-semibold text-indigo-700 hover:underline">
+          <Link to="/mis-cursos" className="text-sm font-semibold text-[#325827] hover:underline">
             &larr; Volver a mis cursos
           </Link>
           <Link
             to={`/cursos/${cursoId}`}
-            className="text-sm font-medium text-slate-600 hover:text-indigo-700"
+            className="text-sm font-medium text-slate-600 hover:text-[#325827]"
           >
             Ver detalle del curso
           </Link>
@@ -60,7 +60,7 @@ const LeccionVista = () => {
             {courseErrorCode === 'NOT_ENROLLED' && (
               <Link
                 to={`/cursos/${cursoId}`}
-                className="inline-flex rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="inline-flex rounded-xl bg-[#325827] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#325827]"
               >
                 Ir a inscribirme en el curso
               </Link>
@@ -92,7 +92,7 @@ const LeccionVista = () => {
                   {lessonErrorCode === 'LESSON_LOCKED' && recommendedLesson && (
                     <Link
                       to={`/cursos/${cursoId}/lecciones/${recommendedLesson.id}`}
-                      className="inline-flex rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                      className="inline-flex rounded-xl bg-[#325827] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#325827]"
                     >
                       Ir a la lección disponible
                     </Link>

@@ -5,7 +5,7 @@ import { getInitials } from '../utils/initials';
 const CursoPortada = ({ titulo = '', className = '' }) => (
   <div
     aria-hidden="true"
-    className={`flex shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-500 ${className}`}
+    className={`flex shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#325827] via-[#325827] to-[#325827] ${className}`}
   >
     <span className="text-xs font-bold tracking-widest text-white/90 uppercase">
       {getInitials(titulo)}

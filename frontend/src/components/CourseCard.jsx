@@ -16,7 +16,7 @@ const CourseCard = ({ curso, inscripcion }) => {
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       {/* Imagen por defecto mientras el curso no tenga portada propia. */}
-      <div className="flex h-28 items-center justify-center bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-500">
+      <div className="flex h-28 items-center justify-center bg-gradient-to-br from-[#325827] via-[#325827] to-[#325827]">
         <span className="px-4 text-center text-xs font-semibold uppercase tracking-widest text-white/90">
           {curso.categoria}
         </span>
@@ -29,7 +29,7 @@ const CourseCard = ({ curso, inscripcion }) => {
         </p>
 
         {inscrito && (
-          <span className="w-fit rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+          <span className="w-fit rounded-full border #[325827] px-3 py-1 text-xs font-semibold text-[#325827]">
             Inscrito{avance > 0 ? ` · ${avance}% de avance` : ''}
           </span>
         )}
@@ -44,7 +44,7 @@ const CourseCard = ({ curso, inscripcion }) => {
           </span>
           <Link
             to={destino}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="rounded-lg bg-[#325877] px-4 py-2 text-sm font-semibold text-white hover:bg-[#325877]"
           >
             {inscrito ? 'Continuar' : 'Ver curso'}
           </Link>

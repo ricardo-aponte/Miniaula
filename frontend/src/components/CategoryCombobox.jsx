@@ -67,7 +67,7 @@ const CategoryCombobox = ({
           className={`w-full rounded-xl border bg-white py-2.5 pr-10 pl-3.5 text-sm text-slate-900 transition placeholder:text-slate-400 focus:ring-4 focus:outline-none ${
             error
               ? 'border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/15'
-              : 'border-slate-300 hover:border-slate-400 focus:border-indigo-500 focus:ring-indigo-500/15'
+              : 'border-slate-300 hover:border-slate-400 focus:border-[#325827] focus:ring-[#325827]/15'
           }`}
           {...inputProps}
         />
@@ -105,12 +105,12 @@ const CategoryCombobox = ({
                   onClick={() => handleChoose(option)}
                   className={`flex w-full cursor-pointer items-center justify-between px-3.5 py-2 text-left text-sm transition ${
                     active
-                      ? 'bg-indigo-50 font-semibold text-indigo-700'
+                      ? 'bg-[#325827] font-semibold text-[#325827]'
                       : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
                   <span>{option}</span>
-                  {active && <span className="text-xs text-indigo-600">&#10003;</span>}
+                  {active && <span className="text-xs text-[#325827]">&#10003;</span>}
                 </button>
               </li>
             );

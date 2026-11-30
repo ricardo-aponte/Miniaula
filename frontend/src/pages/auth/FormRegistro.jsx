@@ -69,7 +69,7 @@ const FormRegistro = () => {
           ¿Ya tienes cuenta?{' '}
           <Link
             to="/login"
-            className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+            className="font-semibold text-[#325877] hover:text-[#325877] hover:underline"
           >
             Inicia sesión
           </Link>
@@ -117,7 +117,7 @@ const FormRegistro = () => {
                   className="peer sr-only"
                   {...register('rol')}
                 />
-                <div className="h-full rounded-xl border border-slate-300 bg-white p-3 transition peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 hover:border-slate-400">
+                <div className="h-full rounded-xl border border-slate-300 bg-white p-3 transition peer-checked:border-[#325827] peer-checked:bg-[#325827] peer-checked:ring-2 peer-checked:ring-[#325827]/20 peer-focus-visible:ring-2 peer-focus-visible:ring-[#325827] hover:border-slate-400">
                   <div className="text-sm font-semibold text-slate-900">{option.label}</div>
                   <div className="mt-0.5 text-xs text-slate-600">{option.description}</div>
                 </div>

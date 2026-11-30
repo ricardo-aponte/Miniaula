@@ -73,7 +73,7 @@ const MisCursosRow = ({ items = [], loading = false }) => {
         <h2 id="mis-cursos-titulo" className="text-xl font-bold text-slate-900">
           Mis cursos
         </h2>
-        <Link to="/mis-cursos" className="text-sm font-semibold text-indigo-700 hover:underline">
+        <Link to="/mis-cursos" className="text-sm font-semibold text-[#325827] hover:underline">
           Ver todos
         </Link>
       </div>

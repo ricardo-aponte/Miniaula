@@ -161,6 +161,10 @@
   }
 }
 
+#title {
+  background-color: #325827;
+}
+
 .ticks {
   position: relative;
   width: 100%;

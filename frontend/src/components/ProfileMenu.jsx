@@ -48,7 +48,7 @@ const ProfileMenu = () => {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`Menú de ${user?.nombre ?? 'usuario'}`}
-        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white hover:bg-indigo-700"
+        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#325827] text-sm font-bold text-white hover:bg-[#325827]"
       >
         {getInitials(user?.nombre)}
       </button>

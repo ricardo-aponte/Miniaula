@@ -12,7 +12,7 @@ const MisCursoCard = ({ item }) => {
       <CursoPortada titulo={curso.titulo} className="w-24 self-stretch" />
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <p className="text-xs font-semibold tracking-wide text-indigo-700 uppercase">
+        <p className="text-xs font-semibold tracking-wide text-[#325827] uppercase">
           {curso.categoria}
         </p>
 
@@ -24,7 +24,7 @@ const MisCursoCard = ({ item }) => {
 
         <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-indigo-600"
+            className="h-full rounded-full bg-[#325827]"
             style={{ width: `${avance}%` }}
             aria-hidden="true"
           />
@@ -34,7 +34,7 @@ const MisCursoCard = ({ item }) => {
           <span className="text-sm font-semibold text-slate-700">{avance}%</span>
           <Link
             to={`/cursos/${curso.id}/aprender`}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="rounded-lg bg-[#325877] px-4 py-2 text-sm font-semibold text-white hover:bg-[#325877]"
           >
             {getActionLabel(item)}
           </Link>

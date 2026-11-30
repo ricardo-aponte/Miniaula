@@ -156,7 +156,7 @@ const CursoEditor = () => {
       <main className={`mx-auto px-4 py-8 ${isEditing ? 'max-w-6xl' : 'max-w-3xl'}`}>
         <Link
           to="/instructor/cursos"
-          className="text-sm font-semibold text-indigo-700 hover:underline"
+          className="text-sm font-semibold text-[#325827] hover:underline"
         >
           &larr; Volver a mis cursos
         </Link>
@@ -183,7 +183,7 @@ const CursoEditor = () => {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <Link
                     to={`/instructor/cursos/${id}/panel`}
-                    className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100"
+                    className="rounded-xl border #[325827] px-4 py-2 text-sm font-semibold text-[#325827] hover:bg-[#325827]hover:text-white"
                   >
                     Ver panel
                   </Link>
@@ -258,7 +258,7 @@ const CursoEditor = () => {
                       className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:ring-4 focus:outline-none ${
                         errors.nivel
                           ? 'border-red-500 focus:ring-red-500/15'
-                          : 'border-slate-300 hover:border-slate-400 focus:border-indigo-500 focus:ring-indigo-500/15'
+                          : 'border-slate-300 hover:border-slate-400 focus:border-[#325827] focus:ring-[#325827]/15'
                       }`}
                       {...register('nivel')}
                     >
@@ -288,7 +288,7 @@ const CursoEditor = () => {
                     className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 transition placeholder:text-slate-400 focus:ring-4 focus:outline-none ${
                       errors.descripcion
                         ? 'border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/15'
-                        : 'border-slate-300 hover:border-slate-400 focus:border-indigo-500 focus:ring-indigo-500/15'
+                        : 'border-slate-300 hover:border-slate-400 focus:border-[#325827] focus:ring-[#325827]/15'
                     }`}
                     {...register('descripcion')}
                   />

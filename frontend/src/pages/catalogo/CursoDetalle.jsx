@@ -46,7 +46,7 @@ const CursoDetalle = () => {
       <Navbar />
 
       <main className="mx-auto max-w-4xl px-4 py-8">
-        <Link to="/cursos" className="text-sm font-semibold text-indigo-700 hover:underline">
+        <Link to="/cursos" className="text-sm font-semibold text-[#325827] hover:underline">
           &larr; Volver al catálogo
         </Link>
 
@@ -61,7 +61,7 @@ const CursoDetalle = () => {
         {curso && (
           <>
             <header className="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-xs font-semibold tracking-wide text-indigo-700 uppercase">
+              <p className="text-xs font-semibold tracking-wide text-[#325827] uppercase">
                 {curso.categoria} · {curso.nivel}
               </p>
               <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">{curso.titulo}</h1>
@@ -83,13 +83,13 @@ const CursoDetalle = () => {
                     <div className="flex flex-wrap items-center gap-3">
                       <Link
                         to={`/cursos/${id}/aprender`}
-                        className="inline-flex rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                        className="inline-flex rounded-xl bg-[#325827] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#325827]"
                       >
                         Ir al curso &rarr;
                       </Link>
                       <Link
                         to="/mis-cursos"
-                        className="text-sm font-semibold text-indigo-700 hover:underline"
+                        className="text-sm font-semibold text-[#325827] hover:underline"
                       >
                         Ver mis cursos
                       </Link>

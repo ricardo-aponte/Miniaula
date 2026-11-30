@@ -186,7 +186,7 @@ const LeccionEditor = () => {
       <main className="mx-auto max-w-4xl px-4 py-8">
         <Link
           to={`/instructor/cursos/${cursoId}/editar`}
-          className="text-sm font-semibold text-indigo-700 hover:underline"
+          className="text-sm font-semibold text-[#325827] hover:underline"
         >
           &larr; Volver al editor del curso
         </Link>
@@ -209,7 +209,7 @@ const LeccionEditor = () => {
           <div className="mt-5 space-y-6">
             <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div>
-                <p className="text-xs font-semibold tracking-wide text-indigo-600 uppercase">
+                <p className="text-xs font-semibold tracking-wide text-[#325827] uppercase">
                   {curso.titulo}
                 </p>
                 <h1 className="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">
@@ -272,7 +272,7 @@ const LeccionEditor = () => {
                         className="peer sr-only"
                         {...register('tipo')}
                       />
-                      <div className="rounded-xl border border-slate-300 bg-white p-3.5 transition peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/20 hover:border-slate-400">
+                      <div className="rounded-xl border border-slate-300 bg-white p-3.5 transition peer-checked:border-[#325827] peer-checked:bg-[#325827] peer-checked:ring-2 peer-checked:ring-[#325827]/20 hover:border-slate-400">
                         <div className="text-sm font-semibold text-slate-900">Contenido</div>
                         <div className="mt-0.5 text-xs text-slate-600">
                           Texto explicativo y/o enlace a un video.
@@ -286,7 +286,7 @@ const LeccionEditor = () => {
                         className="peer sr-only"
                         {...register('tipo')}
                       />
-                      <div className="rounded-xl border border-slate-300 bg-white p-3.5 transition peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/20 hover:border-slate-400">
+                      <div className="rounded-xl border border-slate-300 bg-white p-3.5 transition peer-checked:border-[#325827] peer-checked:bg-[#325827] peer-checked:ring-2 peer-checked:ring-[#325827]/20 hover:border-slate-400">
                         <div className="text-sm font-semibold text-slate-900">Cuestionario</div>
                         <div className="mt-0.5 text-xs text-slate-600">
                           Preguntas de opción múltiple con nota mínima.
@@ -340,7 +340,7 @@ const LeccionEditor = () => {
                       className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 transition placeholder:text-slate-400 focus:ring-4 focus:outline-none ${
                         errors.contenido
                           ? 'border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/15'
-                          : 'border-slate-300 hover:border-slate-400 focus:border-indigo-500 focus:ring-indigo-500/15'
+                          : 'border-slate-300 hover:border-slate-400 focus:border-[#325827] focus:ring-[#325827]/15'
                       }`}
                       {...register('contenido')}
                     />

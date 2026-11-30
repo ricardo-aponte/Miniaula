@@ -24,7 +24,7 @@ const MenuItem = ({ item, isMobile, isOpen, onToggle, onNavigate }) => {
     return (
       <Link
         to={item.href}
-        className={isMobile ? 'text-white' : 'text-slate-100 hover:text-white'}
+        className={isMobile ? 'text-slate-900' : 'text-slate-950 hover:text-slate-900'}
         onClick={onNavigate}
       >
         {item.name}
@@ -38,7 +38,7 @@ const MenuItem = ({ item, isMobile, isOpen, onToggle, onNavigate }) => {
     <div className="relative">
       <button
         type="button"
-        className="flex w-full cursor-pointer items-center justify-between gap-1 text-slate-100"
+        className="flex w-full cursor-pointer items-center justify-between gap-1 text-slate-950"
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-haspopup="true"
@@ -51,7 +51,7 @@ const MenuItem = ({ item, isMobile, isOpen, onToggle, onNavigate }) => {
           className={
             isMobile
               ? 'flex flex-col gap-2 pl-4'
-              : `absolute top-full mt-2 min-w-48 rounded-b-md border border-slate-700 bg-slate-800 py-2 shadow-lg ${submenuPosition}`
+              : `absolute top-full mt-2 min-w-48 rounded-b-md border border-slate-700 bg-slate-100 py-2 shadow-lg ${submenuPosition}`
           }
         >
           {item.children.map((child) => (
@@ -60,8 +60,8 @@ const MenuItem = ({ item, isMobile, isOpen, onToggle, onNavigate }) => {
               to={child.href}
               className={
                 isMobile
-                  ? 'text-slate-300'
-                  : 'block px-4 py-2 text-sm text-slate-300 hover:bg-slate-700 hover:text-white'
+                  ? 'text-slate-900'
+                  : 'block px-4 py-2 text-sm text-slate-900 hover:bg-slate-200 hover:text-slate-950'
               }
               onClick={onNavigate}
             >
@@ -106,7 +106,7 @@ const SiteNavbar = ({ items, title = SITE_TITLE }) => {
     ));
 
   return (
-    <nav className="relative z-50 bg-slate-900">
+    <nav className="relative z-50 bg-[#38A88E]">
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex min-h-14 items-center justify-between">
           <Link to="/" className="text-xl font-semibold text-white" onClick={closeMenu}>
@@ -115,7 +115,7 @@ const SiteNavbar = ({ items, title = SITE_TITLE }) => {
 
           <button
             type="button"
-            className="cursor-pointer rounded-md border border-slate-600 px-3 py-2 text-slate-300 hover:text-white lg:hidden"
+            className="cursor-pointer rounded-md border border-slate-600 px-3 py-2 text-slate-950 hover:text-slate-900 lg:hidden"
             onClick={toggleMobileMenu}
             aria-label="Alternar navegación"
             aria-expanded={open}
@@ -140,7 +140,7 @@ const SiteNavbar = ({ items, title = SITE_TITLE }) => {
         </div>
 
         {open && (
-          <div className="flex flex-col gap-3 border-t border-slate-700 py-4 lg:hidden">
+          <div className="flex flex-col gap-3 border-t border-slate-700 bg-slate-100 py-4 lg:hidden">
             {renderItems(true)}
           </div>
         )}

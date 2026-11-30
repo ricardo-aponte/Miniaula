@@ -66,7 +66,7 @@ const MisCursos = () => {
             <Alert type="info">Todavía no estás inscrito en ningún curso.</Alert>
             <Link
               to="/cursos"
-              className="inline-flex rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex rounded-lg bg-[#325827] px-4 py-2 text-sm font-semibold text-white hover:bg-[#325827]"
             >
               Explorar catálogo
             </Link>
@@ -79,7 +79,7 @@ const MisCursos = () => {
             <button
               type="button"
               onClick={() => setCategoria('')}
-              className="cursor-pointer text-sm font-semibold text-indigo-700 hover:underline"
+              className="cursor-pointer text-sm font-semibold text-[#325827] hover:underline"
             >
               Quitar filtro
             </button>
@@ -114,7 +114,7 @@ const MisCursos = () => {
                       </div>
                       <Link
                         to={`/cursos/${item.curso?.id}/aprender`}
-                        className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                        className="rounded-lg bg-[#325827] px-4 py-2 text-sm font-semibold text-white hover:bg-[#325827]"
                       >
                         {getActionLabel(item)}
                       </Link>
@@ -123,7 +123,7 @@ const MisCursos = () => {
                     <div className="mt-4">
                       <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-indigo-600"
+                          className="h-full rounded-full bg-[#325827]"
                           style={{ width: `${item.porcentajeAvance}%` }}
                         />
                       </div>

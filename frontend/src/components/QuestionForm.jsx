@@ -84,7 +84,7 @@ const QuestionForm = ({ initialData = null, onSubmit, onCancel, submitting }) =>
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 sm:p-5"
+      className="rounded-xl border #[325827] bg-[#325827]/40 p-4 sm:p-5"
     >
       <h3 className="text-sm font-bold text-slate-900">
         {initialData ? 'Editar pregunta' : 'Nueva pregunta'}
@@ -107,7 +107,7 @@ const QuestionForm = ({ initialData = null, onSubmit, onCancel, submitting }) =>
           value={enunciado}
           onChange={(event) => setEnunciado(event.target.value)}
           placeholder="Ej. ¿Qué método HTTP se usa para crear un recurso?"
-          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 focus:outline-none"
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#325827] focus:ring-4 focus:ring-[#325827]/15 focus:outline-none"
         />
       </div>
 
@@ -120,7 +120,7 @@ const QuestionForm = ({ initialData = null, onSubmit, onCancel, submitting }) =>
             type="button"
             onClick={handleAddOption}
             disabled={opciones.length >= 6 || submitting}
-            className="cursor-pointer text-xs font-semibold text-indigo-700 hover:underline disabled:cursor-not-allowed disabled:opacity-40"
+            className="cursor-pointer text-xs font-semibold text-[#325827] hover:underline disabled:cursor-not-allowed disabled:opacity-40"
           >
             + Agregar opción
           </button>
@@ -135,7 +135,7 @@ const QuestionForm = ({ initialData = null, onSubmit, onCancel, submitting }) =>
                 checked={indiceCorrecto === index}
                 onChange={() => setIndiceCorrecto(index)}
                 aria-label={`Marcar opción ${index + 1} como correcta`}
-                className="h-4 w-4 shrink-0 cursor-pointer accent-indigo-600"
+                className="h-4 w-4 shrink-0 cursor-pointer accent-[#325827]"
               />
               <input
                 type="text"
@@ -143,7 +143,7 @@ const QuestionForm = ({ initialData = null, onSubmit, onCancel, submitting }) =>
                 onChange={(event) => handleOptionChange(index, event.target.value)}
                 placeholder={`Opción ${index + 1}`}
                 aria-label={`Texto de la opción ${index + 1}`}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#325827] focus:ring-2 focus:ring-[#325827] focus:outline-none"
               />
               <button
                 type="button"

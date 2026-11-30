@@ -74,7 +74,7 @@ const LessonOrderList = ({
         ) : (
           <Link
             to={`/instructor/cursos/${cursoId}/lecciones/nueva`}
-            className="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+            className="rounded-xl bg-[#325827] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#325827]"
           >
             + Agregar lección
           </Link>
@@ -104,7 +104,7 @@ const LessonOrderList = ({
                   onDragEnd={() => setDragIndex(null)}
                   className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white px-3.5 py-3 transition ${
                     dragIndex === index
-                      ? 'border-indigo-400 bg-indigo-50/50 opacity-75'
+                      ? 'border-[#325827] bg-[#325827]/50 opacity-75'
                       : 'border-slate-200 hover:border-slate-300'
                   }`}
                 >
@@ -149,7 +149,7 @@ const LessonOrderList = ({
                     </button>
                     <Link
                       to={`/instructor/cursos/${cursoId}/lecciones/${leccion.id}`}
-                      className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50"
+                      className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#325827] hover:border-[#325827] hover:bg-[#325827]"
                     >
                       Editar
                     </Link>
@@ -191,7 +191,7 @@ const LessonOrderList = ({
         )}
 
         {reordering && (
-          <p className="text-xs font-medium text-indigo-600">Guardando nuevo orden…</p>
+          <p className="text-xs font-medium text-[#325827]">Guardando nuevo orden…</p>
         )}
       </div>
     </section>

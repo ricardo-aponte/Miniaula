@@ -3,7 +3,7 @@ import { buildPageList } from '../utils/pageList';
 const BASE_BUTTON =
   'flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg px-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40';
 const IDLE_BUTTON = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
-const ACTIVE_BUTTON = 'bg-indigo-600 text-white';
+const ACTIVE_BUTTON = 'bg-[#325827] text-white';
 
 // Paginación del servidor: los números salen de `pagination` (RT-B09).
 const Pagination = ({ page, totalPages, hasPrevPage, hasNextPage, onChange }) => {

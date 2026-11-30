@@ -32,13 +32,13 @@ const CursoPanel = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Link
             to="/instructor/cursos"
-            className="text-sm font-semibold text-indigo-700 hover:underline"
+            className="text-sm font-semibold text-[#325827] hover:underline"
           >
             &larr; Volver a mis cursos
           </Link>
           <Link
             to={`/instructor/cursos/${id}/editar`}
-            className="text-sm font-semibold text-slate-600 hover:text-indigo-700"
+            className="text-sm font-semibold text-slate-600 hover:text-[#325827]"
           >
             Editar curso
           </Link>
@@ -56,7 +56,7 @@ const CursoPanel = () => {
           <div className="mt-5 space-y-6">
             <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div>
-                <p className="text-xs font-semibold tracking-wide text-indigo-600 uppercase">
+                <p className="text-xs font-semibold tracking-wide text-[#325827] uppercase">
                   Panel del curso · Resumen
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-3">
@@ -68,7 +68,7 @@ const CursoPanel = () => {
               </div>
               <Link
                 to={`/instructor/cursos/${id}/editar`}
-                className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
+                className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-[#325827] hover:text-[#325827]"
               >
                 Gestionar lecciones
               </Link>
@@ -127,7 +127,7 @@ const CursoPanel = () => {
                             <span
                               className={`truncate ${
                                 isBottleneck
-                                  ? 'font-bold text-indigo-900'
+                                  ? 'font-bold text-[#325827]'
                                   : 'font-medium text-slate-800'
                               }`}
                             >
@@ -148,7 +148,7 @@ const CursoPanel = () => {
                         <div className="h-3.5 w-full overflow-hidden rounded-full bg-slate-100">
                           <div
                             className={`h-full rounded-full transition-all ${
-                              isBottleneck ? 'bg-indigo-600' : 'bg-slate-400'
+                              isBottleneck ? 'bg-[#325827]' : 'bg-slate-400'
                             }`}
                             style={{ width: `${widthPercent}%` }}
                           />

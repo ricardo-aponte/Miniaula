@@ -50,7 +50,7 @@ const FormLogin = () => {
           ¿No tienes cuenta?{' '}
           <Link
             to="/register"
-            className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+            className="font-semibold text-[#325877] hover:text-[#325877] hover:underline"
           >
             Regístrate
           </Link>
