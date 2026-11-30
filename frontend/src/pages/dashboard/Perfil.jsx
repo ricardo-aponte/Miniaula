@@ -69,7 +69,7 @@ const Perfil = () => {
           {perfil && (
             <>
               <p className="mb-6 text-sm text-slate-600">
-                Miembro desde {new Date(perfil.creadoEn).toLocaleDateString()}
+                Miembro desde {new Date(perfil.creadoEn).toLocaleDateString()}  · Rol: {perfil.rol}
               </p>
               <form
                 onSubmit={handleSubmit(onSubmit)}

@@ -92,7 +92,7 @@ const LessonQuiz = ({
           <Alert type="info">Este cuestionario todavía no tiene preguntas disponibles.</Alert>
         </div>
       ) : (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_280px]">
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
           <form onSubmit={handleSubmit} className="space-y-4">
             <Alert>{submitError}</Alert>
 
@@ -162,78 +162,124 @@ const LessonQuiz = ({
             </div>
           </form>
 
-          <aside className="h-fit rounded-xl border border-slate-200 bg-slate-50 p-5">
-            <h2 className="text-sm font-bold tracking-wide text-slate-700 uppercase">Resultado</h2>
+          <aside className="flex h-full min-h-[240px] flex-col rounded-xl border border-slate-200 bg-slate-50 p-5">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <h2 className="text-xs font-bold tracking-widest text-slate-500 uppercase">
+                Resultado
+              </h2>
+              <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200">
+                Intento {intentoActual} de 3
+              </span>
+            </div>
 
-            {resultado ? (
-              <div className="mt-4 text-center">
-                <p className="text-4xl font-extrabold text-slate-900">{resultado.nota} / 100</p>
-                <span
-                  className={`mt-3 inline-flex rounded-full px-3.5 py-1 text-xs font-semibold ${
-                    currentScoreApproved
-                      ? 'bg-emerald-100 text-emerald-700'
-                      : 'bg-red-100 text-red-700'
-                  }`}
-                >
-                  {currentScoreApproved ? 'Aprobado' : 'Reprobado'}
-                </span>
-
-                <div className="mt-4 space-y-1 text-sm text-slate-600">
-                  <p>Mejor nota: {mejorNota ?? resultado.nota}</p>
-                  <p>
-                    {intentosRestantes > 0
-                      ? `Te ${intentosRestantes === 1 ? 'queda' : 'quedan'} ${intentosRestantes} ${
-                          intentosRestantes === 1 ? 'intento' : 'intentos'
-                        }`
-                      : 'Sin intentos restantes'}
-                  </p>
-                </div>
-
-                {!currentScoreApproved && intentosRestantes > 0 && (
-                  <Button type="button" variant="secondary" onClick={handleRetry} className="mt-4">
-                    Intentar de nuevo
-                  </Button>
-                )}
-              </div>
-            ) : (
-              <div className="mt-3 space-y-2 text-sm text-slate-600">
-                {intentosUsados > 0 ? (
-                  <>
-                    <p>
-                      Mejor nota guardada:{' '}
-                      <strong className="text-slate-900">{mejorNota ?? 0} / 100</strong>
+            <div className={`flex flex-1 flex-col pt-5 ${resultado ? 'text-center' : ''}`}>
+              {resultado ? (
+                <>
+                  <div className="flex items-end justify-center gap-1.5">
+                    <p className="text-5xl leading-none font-extrabold tracking-tight text-slate-900 sm:text-6xl">
+                      {resultado.nota}
                     </p>
-                    <p>
-                      Estado:{' '}
-                      <span
-                        className={`font-semibold ${
-                          quizCompletado ? 'text-emerald-700' : 'text-amber-700'
-                        }`}
-                      >
-                        {quizCompletado ? 'Aprobado' : 'Pendiente de aprobar'}
-                      </span>
-                    </p>
-                    <p>
-                      {intentosRestantes > 0
-                        ? `Te ${intentosRestantes === 1 ? 'queda' : 'quedan'} ${intentosRestantes} ${
-                            intentosRestantes === 1 ? 'intento' : 'intentos'
-                          }.`
-                        : 'Alcanzaste el límite de 3 intentos.'}
-                    </p>
-                  </>
-                ) : (
-                  <p>
-                    Completa todas las preguntas y presiona <strong>Enviar respuestas</strong> para
-                    obtener tu calificación.
-                  </p>
-                )}
-              </div>
-            )}
+                    <span className="pb-1 text-lg font-bold text-slate-400">/100</span>
+                  </div>
 
-            {nextUnlocked && (
+                  <span
+                    className={`mx-auto mt-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold ${
+                      currentScoreApproved
+                        ? 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200'
+                        : 'bg-red-100 text-red-700 ring-1 ring-red-200'
+                    }`}
+                  >
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        currentScoreApproved ? 'bg-emerald-500' : 'bg-red-500'
+                      }`}
+                    />
+                    {currentScoreApproved ? 'Aprobado' : 'Reprobado'}
+                  </span>
+
+                  <div className="mt-6 space-y-2 text-sm text-slate-600">
+                    <p className="flex items-center justify-between gap-3 border-b border-slate-200 pb-2">
+                      <span>Mejor nota</span>
+                      <strong className="text-base font-bold text-slate-900">
+                        {mejorNota ?? resultado.nota}
+                      </strong>
+                    </p>
+                    <p className="flex items-center justify-between gap-3">
+                      <span>Intentos</span>
+                      <strong className="font-semibold text-slate-900">
+                        {intentosRestantes > 0
+                          ? `Te ${intentosRestantes === 1 ? 'queda' : 'quedan'} ${intentosRestantes} ${
+                              intentosRestantes === 1 ? 'intento' : 'intentos'
+                            }`
+                          : 'Sin intentos restantes'}
+                      </strong>
+                    </p>
+                  </div>
+
+                  {!currentScoreApproved && intentosRestantes > 0 && (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      onClick={handleRetry}
+                      className="mt-5 w-full"
+                    >
+                      Intentar de nuevo
+                    </Button>
+                  )}
+                </>
+              ) : intentosUsados > 0 ? (
+                <>
+                  <div className="flex items-end justify-center gap-1.5">
+                    <p className="text-5xl leading-none font-extrabold tracking-tight text-slate-900 sm:text-6xl">
+                      {mejorNota ?? 0}
+                    </p>
+                    <span className="pb-1 text-lg font-bold text-slate-400">/100</span>
+                  </div>
+
+                  <span
+                    className={`mx-auto mt-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold ${
+                      quizCompletado
+                        ? 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200'
+                        : 'bg-amber-100 text-amber-700 ring-1 ring-amber-200'
+                    }`}
+                  >
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        quizCompletado ? 'bg-emerald-500' : 'bg-amber-500'
+                      }`}
+                    />
+                    {quizCompletado ? 'Aprobado' : 'Pendiente de aprobar'}
+                  </span>
+
+                  <div className="mt-6 space-y-2 text-sm text-slate-600">
+                    <p className="flex items-center justify-between gap-3 border-b border-slate-200 pb-2">
+                      <span>Mejor nota</span>
+                      <strong className="text-base font-bold text-slate-900">{mejorNota ?? 0}</strong>
+                    </p>
+                    <p className="flex items-center justify-between gap-3">
+                      <span>Intentos</span>
+                      <strong className="font-semibold text-slate-900">
+                        {intentosRestantes > 0
+                          ? `Te ${intentosRestantes === 1 ? 'queda' : 'quedan'} ${intentosRestantes} ${
+                              intentosRestantes === 1 ? 'intento' : 'intentos'
+                            }`
+                          : 'Alcanzaste el límite'}
+                      </strong>
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <p className="text-sm text-slate-600">
+                  Completa todas las preguntas y presiona <strong>Enviar respuestas</strong> para
+                  obtener tu calificación.
+                </p>
+              )}
+            </div>
+
+            {nextUnlocked && nextLesson && (
               <Link
                 to={`/cursos/${cursoId}/lecciones/${nextLesson.id}`}
-                className="mt-5 flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+                className="mt-6 flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
               >
                 Siguiente lección &rarr;
               </Link>

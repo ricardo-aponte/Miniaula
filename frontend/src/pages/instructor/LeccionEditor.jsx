@@ -99,7 +99,10 @@ const LeccionEditor = () => {
   const [deleting, setDeleting] = useState(false);
 
   const fetchCurso = useCallback(() => obtenerCursoInstructor(cursoId), [cursoId]);
-  const { data: curso, loading, error, refetch } = useFetch(fetchCurso, [cursoId]);
+  // `leccionId` forma parte de las dependencias porque las rutas "nueva" y "editar"
+  // comparten este componente: sin él no se vuelve a pedir el curso tras crear la
+  // lección y la nueva quedaría fuera de `curso.lecciones`.
+  const { data: curso, loading, error, refetch } = useFetch(fetchCurso, [cursoId, leccionId]);
 
   const leccion = isEditing
     ? ((curso?.lecciones ?? []).find((item) => Number(item.id) === Number(leccionId)) ?? null)

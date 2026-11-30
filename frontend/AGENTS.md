@@ -27,13 +27,13 @@ Roles: **estudiante** (catálogo, inscripción, lecciones, cuestionarios, progre
 | `src/pages/auth/*`, `src/pages/dashboard/Perfil.jsx` | Formularios con validación Zod y errores de la API. `FormLogin` incluye el navbar de acceso; `Perfil` no se modifica. |
 | `src/config/navigation.js` | `SITE_TITLE` y menús `HOME_MENU_ITEMS` / `AUTH_MENU_ITEMS` (rutas relativas, sin host ni puerto). |
 | `src/components/SiteNavbar.jsx` | Navbar reutilizable con título, ítems y submenús plegables; escritorio y móvil. |
-| `src/components/*` | `Navbar` (autenticado: buscador, "Mis cursos" y avatar), `ProfileMenu` (iniciales + sesión), `CourseCard`, `Pagination`, `SiteNavbar`, `FormInput`, `Button`, `Alert`. |
+| `src/components/*` | `Navbar` (autenticado: buscador, "Mis cursos" y avatar), `ProfileMenu` (iniciales + sesión), `CourseCard`, `MisCursosRow`/`MisCursoCard` (fila horizontal de "Mis cursos" en el catálogo), `CategoryFilter` y `CourseSearch` (filtros de `MisCursos`), `Pagination`, `SiteNavbar`, `FormInput`, `Button`, `Alert`. |
 | `src/services/CursoService.js` | `listarCursos` (paginado por el servidor), `obtenerCurso`, `listarCategorias`. |
 | `src/services/InscripcionService.js` | `inscribirseEnCurso`, `listarMisCursos`. |
 | `src/hooks/useCatalogo.js` | Lee `?q=&categoria=&page=` de la URL y pide esa página a la API. |
-| `src/pages/catalogo/Catalogo.jsx` | Catálogo: chips de categoría, tarjetas y paginación numerada. |
+| `src/pages/catalogo/Catalogo.jsx` | Catálogo: "Mis cursos" en fila con scroll horizontal (estudiantes), chips de categoría, tarjetas de la oferta y paginación numerada. |
 | `src/pages/catalogo/CursoDetalle.jsx` | Detalle público con temario (sin contenido) e inscripción. |
-| `src/pages/catalogo/MisCursos.jsx` | Mis cursos con porcentaje de avance. |
+| `src/pages/catalogo/MisCursos.jsx` | Mis cursos con porcentaje de avance, filtro por categoría (panel flotante) y buscador con resultados flotantes desde 2 caracteres. |
 | `src/pages/home/HomePage.jsx`, `src/pages/dashboard/Dashboard.jsx` | Portada pública y panel, ahora dentro de `src/pages/` (antes en `src/`). |
 
 ### Navbars públicos

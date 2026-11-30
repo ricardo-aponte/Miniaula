@@ -61,6 +61,7 @@ const ProfileMenu = () => {
           <div className="border-b border-slate-100 px-4 py-3">
             <p className="truncate text-sm font-semibold text-slate-900">{user?.nombre}</p>
             <p className="truncate text-xs text-slate-500">{user?.email}</p>
+            <p className="truncate text-xs text-slate-500">rol · {user?.rol}</p>
           </div>
           <Link
             to="/perfil"

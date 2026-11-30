@@ -106,6 +106,38 @@ Requisitos: **Docker Desktop**, **Node.js 20+** y **pnpm 11** (el proyecto fija 
 6. Desde `Miniaula/api/`: `pnpm start` (nodemon, recarga automática).
 7. Verificar `http://localhost:3000/api/health`.
 
+### Forma actual de arrancar (Docker Compose, 3 servicios)
+
+Los pasos 2 a 7 de arriba corresponden al esquema anterior (solo PostgreSQL en Docker). **Hoy `docker-compose.yml` levanta `db`, `api` y `frontend`**, así que no hace falta `pnpm install`, `pnpm db:migrate`, `pnpm start` ni `yarn start` en local: Docker instala dependencias, corre las migraciones y compila/sirve la SPA con Nginx.
+
+Primera vez (o después de `docker compose down -v`):
+
+```bash
+docker compose down --remove-orphans   # opcional: limpia contenedores viejos, no borra datos
+docker compose up --build -d
+docker compose exec api pnpm db:seed
+```
+
+Encendidos posteriores:
+
+```bash
+docker compose up -d
+```
+
+Usar `docker compose up --build -d` si cambiaste código (`api/src/**`, `frontend/src/**`), dependencias o Dockerfiles: los Dockerfiles hacen `COPY . .` y sin `--build` los contenedores quedan con la imagen anterior. En duda, usar `--build` siempre es lo seguro.
+
+El seed solo hace falta la primera vez, después de borrar el volumen (`down -v`) o al agregar seeders; es idempotente y `sequelize-cli` registra los ya aplicados. Antes de sembrar, esperar a que la API esté `healthy` (`docker compose ps` o `http://localhost:3000/api/health`).
+
+URLs: frontend `http://localhost:5173`, health `http://localhost:3000/api/health`. Logs: `docker compose logs -f db api frontend`.
+
+Excepción: para desarrollar el frontend con hot-reload se puede apagar el contenedor `frontend` y usar `yarn dev` desde `frontend/` con `VITE_API_URL=http://localhost:3000/api`.
+
+Encender	docker compose up -d
+Apagar	docker compose down
+Ver logs	docker compose logs -f db api frontend
+Reiniciar tras cambiar código	docker compose up --build -d
+Cargar datos demo	docker compose exec api pnpm db:seed (solo la primera vez o tras down -v)
+
 ### Base de datos (desde la raíz `Miniaula/`)
 
 - `docker compose up -d`: levanta PostgreSQL 16 en segundo plano. Usa el `.env` de la raíz (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_PORT`). En esta máquina `DB_PORT=5434` porque 5432 y 5433 ya están ocupados.

@@ -2,11 +2,15 @@ import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import Alert from '../../components/Alert';
 import CourseCard from '../../components/CourseCard';
+import MisCursosRow from '../../components/MisCursosRow';
 import Navbar from '../../components/Navbar';
 import Pagination from '../../components/Pagination';
+import UserGreeting from '../../components/UserGreeting';
+import useAuth from '../../hooks/useAuth';
 import useCatalogo from '../../hooks/useCatalogo';
 import useFetch from '../../hooks/useFetch';
 import { listarCategorias } from '../../services/CursoService';
+import { listarMisCursos } from '../../services/InscripcionService';
 import { getApiError } from '../../utils/apiError';
 
 const chipStyles = (active) =>
@@ -18,11 +22,24 @@ const chipStyles = (active) =>
 
 const Catalogo = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { user } = useAuth();
+  const isStudent = user?.rol === 'estudiante';
   const { q, categoria, cursos, pagination, loading, error, isEmpty } = useCatalogo();
 
   const fetchCategorias = useCallback(() => listarCategorias(), []);
   const { data: categorias } = useFetch(fetchCategorias, []);
   const opciones = useMemo(() => ['', ...(categorias ?? [])], [categorias]);
+
+  // Inscripciones del estudiante, para marcar las tarjetas de sus cursos.
+  const fetchInscripciones = useCallback(
+    () => (isStudent ? listarMisCursos() : Promise.resolve([])),
+    [isStudent]
+  );
+  const { data: misCursos, loading: loadingMisCursos } = useFetch(fetchInscripciones, [isStudent]);
+  const inscripcionesPorCurso = useMemo(
+    () => new Map((misCursos ?? []).map((item) => [item.curso?.id, item])),
+    [misCursos]
+  );
 
   // Cambiar un filtro siempre vuelve a la página 1, salvo que el cambio sea de página.
   const updateFilters = (changes) => {
@@ -48,7 +65,12 @@ const Catalogo = () => {
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-4 py-8">
-        <header>
+        {/* Para estudiantes: saludo, luego sus cursos (fila horizontal) y la oferta. */}
+        {isStudent && <UserGreeting user={user} />}
+
+        {isStudent && <MisCursosRow items={misCursos ?? []} loading={loadingMisCursos} />}
+
+        <header className={isStudent ? 'mt-8' : undefined}>
           <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Cursos disponibles</h1>
           <p className="mt-1 text-sm text-slate-600">
             {q ? `Resultados para “${q}”` : 'Explora el catálogo y empieza cuando quieras.'}
@@ -87,7 +109,11 @@ const Catalogo = () => {
         {!loading && !error && cursos.length > 0 && (
           <section className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {cursos.map((curso) => (
-              <CourseCard key={curso.id} curso={curso} />
+              <CourseCard
+                key={curso.id}
+                curso={curso}
+                inscripcion={inscripcionesPorCurso.get(curso.id)}
+              />
             ))}
           </section>
         )}
